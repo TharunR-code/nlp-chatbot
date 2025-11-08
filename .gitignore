@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+model.joblib
+vectorizer.joblib
+.env
+.DS_Store

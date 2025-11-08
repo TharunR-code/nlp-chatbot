@@ -1,0 +1,147 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "morning", "yo"],
+      "responses": ["Hello! How can I help you today?", "Hi there — what can I do for you?"]
+    },
+    {
+        "tag": "npm_query",
+        "patterns": [
+            "what is npm",
+            "what's npm",
+            "explain npm",
+            "npm meaning",
+            "how to use npm",
+            "npm stands for"
+        ],
+        "responses": [
+            "npm stands for Node Package Manager. It is used to install and manage packages in JavaScript projects."
+        ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "later", "talk to you later"],
+      "responses": ["Goodbye! Have a good day.", "See you later — take care!"]
+    },
+    {
+      "tag": "speak",
+      "patterns": ["talk", "speak", "can you speak"],
+      "responses": ["I can communicate through text, but I can't produce speech or audio. I'm a text-based chatbot designed to help you through written messages.", "While I can't speak out loud, I'm happy to chat with you through text!"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "thx", "cheers"],
+      "responses": ["You're welcome!", "Happy to help!"]
+    },
+    {
+      "tag": "bot_name",
+      "patterns": ["what is your name", "who are you", "your name", "what should I call you"],
+      "responses": ["I'm a demo NLP bot built by Tharun.", "You can call me NLP Bot."]
+    },
+    {
+      "tag": "time",
+      "patterns": ["what time is it", "tell me time", "current time", "time now"],
+      "responses": ["__TIME__"]
+    },
+    {
+      "tag": "about",
+      "patterns": ["what can you do", "features", "about you", "help me", "what do you do"],
+      "responses": ["I can answer common questions, process text using NLP, and be extended with ML models."]
+    },
+    {
+      "tag": "smalltalk_weather",
+      "patterns": ["how is the weather", "is it raining", "weather today", "temperature"],
+      "responses": ["I can't fetch live weather yet — but we can add an API to provide that."]
+    },
+    {
+      "tag": "default",
+      "patterns": [],
+      "responses": ["Sorry, I didn't understand that. Can you rephrase?", "I don't know about that yet — try asking something else."]
+    },
+    
+     { "tag": "python", 
+       "patterns": ["What is Python?", "Tell me about Python"], 
+       "responses": ["Python is a popular programming language used in AI, web, and automation."]},
+    
+    { "tag": "coding_help", "patterns": ["Help me code", "I need programming help"], "responses": ["Sure! What language or topic?"]},
+
+    { "tag": "python", "patterns": ["What is Python?", "Tell me about Python"], "responses": ["Python is a popular programming language used in AI, web, and automation."]},
+
+    { "tag": "java", "patterns": ["What is Java?"], "responses": ["Java is a popular OOP language used for apps, backend, and Android."]},
+
+    { "tag": "javascript", "patterns": ["What is JavaScript?"], "responses": ["JavaScript is used to build interactive websites."]},
+
+    { "tag": "html", "patterns": ["What is HTML?"], "responses": ["HTML structures the content of web pages."]},
+
+    { "tag": "css", "patterns": ["What is CSS?"], "responses": ["CSS styles web pages."]},
+
+    { "tag": "nodejs", "patterns": ["What is Node.js?"], "responses": ["Node.js lets JavaScript run on servers."]},
+
+    { "tag": "npm_query", "patterns": ["What is npm?", "Explain npm"], "responses": ["npm is the Node Package Manager used to install libraries."]},
+
+    { "tag": "react", "patterns": ["What is React?"], "responses": ["React is a JS library for building UI."]},
+
+    { "tag": "database", "patterns": ["What is database?", "Explain DBMS"], "responses": ["A database stores data in an organized way."]},
+
+    { "tag": "mongodb", "patterns": ["What is MongoDB?"], "responses": ["MongoDB is a NoSQL database."]},
+
+    { "tag": "sql", "patterns": ["What is SQL?"], "responses": ["SQL manages relational databases."]},
+
+    { "tag": "api", "patterns": ["What is an API?"], "responses": ["API allows apps to communicate."]},
+
+    { "tag": "machine_learning", "patterns": ["What is machine learning?"], "responses": ["ML helps computers learn from data."]},
+
+    { "tag": "ai", "patterns": ["What is AI?"], "responses": ["AI is machines simulating human intelligence."]},
+
+    { "tag": "nlp", "patterns": ["What is NLP?"], "responses": ["NLP helps computers understand language."]},
+
+    { "tag": "chatbot", "patterns": ["What is a chatbot?"], "responses": ["A chatbot talks to users using AI."]},
+
+    { "tag": "github", "patterns": ["What is GitHub?"], "responses": ["GitHub hosts and manages code online."]},
+
+    { "tag": "git", "patterns": ["What is Git?"], "responses": ["Git tracks changes in code."]},
+
+    { "tag": "oops", "patterns": ["What is OOP?", "Object oriented programming?"], "responses": ["OOP is programming using objects and classes."]},
+
+    { "tag": "data_structures", "patterns": ["What is DSA?"], "responses": ["DSA stands for Data Structures and Algorithms."]},
+
+    { "tag": "career", "patterns": ["How to become a developer?", "Coding career path?"], "responses": ["Practice projects, learn DSA, and build skills step by step!"]},
+
+    { "tag": "salary", "patterns": ["What is salary of a software engineer?"], "responses": ["It depends on skills, location, and experience!"]},
+
+    { "tag": "internship", "patterns": ["How to get an internship?"], "responses": ["Build projects, improve skills, use LinkedIn, apply regularly."]},
+
+    { "tag": "study_tips", "patterns": ["How to study effectively?"], "responses": ["Use Pomodoro, take notes, revise often!"]},
+
+    { "tag": "productivity", "patterns": ["How to be productive?"], "responses": ["Plan your day, avoid distractions, stay focused!"]},
+
+    { "tag": "sleep", "patterns": ["How much should I sleep?"], "responses": ["7-8 hours is ideal!"]},
+
+    { "tag": "health", "patterns": ["Tips for good health?"], "responses": ["Drink water, sleep well, exercise!"]},
+
+    { "tag": "exercise", "patterns": ["Suggest workout", "Exercise tips"], "responses": ["Try cardio + strength training!"]},
+
+    { "tag": "music", "patterns": ["Suggest music", "Recommend songs"], "responses": ["Depends on your mood! Chill or energetic?"]},
+
+    { "tag": "movies", "patterns": ["Suggest a movie"], "responses": ["Try Inception, Interstellar, or Avengers!"]},
+
+    { "tag": "food", "patterns": ["Suggest food", "I'm hungry"], "responses": ["Try something tasty and healthy 😋"]},
+
+    { "tag": "travel", "patterns": ["Suggest travel places"], "responses": ["Try mountains, beaches, or historical places!"]},
+
+    { "tag": "indian_food", "patterns": ["Best Indian food?"], "responses": ["Try biryani, dosa, butter chicken, paneer!"]},
+
+    { "tag": "cricket", "patterns": ["Do you like cricket?"], "responses": ["Yes! Cricket is amazing 🏏"]},
+
+    { "tag": "ipl", "patterns": ["Who will win IPL?"], "responses": ["Anyone can win, it's unpredictable!"]},
+
+    { "tag": "book", "patterns": ["Suggest a book"], "responses": ["Try Atomic Habits or Deep Work!"]},
+
+    { "tag": "study_timer", "patterns": ["Pomodoro help", "Study timer"], "responses": ["Try 25 min study + 5 min break!"]},
+
+    { "tag": "future", "patterns": ["Future of AI?"], "responses": ["AI will revolutionize the world!"]},
+
+    { "tag": "hobby", "patterns": ["Suggest a hobby"], "responses": ["Try coding, reading, gaming, music!"]}
+  ]
+}

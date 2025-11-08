@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" class="h-full dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NLP Chatbot — Modern UI v2 (Dark)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Layout & theme */
+    :root {
+      --bg: #0f1724;
+      --panel: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --bubble-user: #5b21b6;
+      --bubble-bot: #0f1724;
+      --text-light: #e6edf3;
+    }
+    html,body,#app { height:100%; }
+    body {
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text-light);
+    }
+
+    /* container */
+    .app-wrap { min-height:100vh; padding:24px; display:flex; gap:24px; align-items:stretch; box-sizing:border-box; }
+
+    aside.sidebar {
+      width:320px; background:var(--panel); border-radius:12px; padding:16px; display:flex; flex-direction:column;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+    }
+    main.panel {
+      flex:1; background:var(--panel); border-radius:12px; padding:16px; display:flex; flex-direction:column;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      min-width:0; /* important for flex children */
+    }
+
+    /* search/new */
+    .search { display:flex; gap:8px; margin-bottom:12px; }
+    .search input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background: #0b1220; color:var(--text-light); }
+    .btn { padding:8px 12px; border-radius:8px; cursor:pointer; }
+
+    /* chats list */
+    .chats-list { overflow:auto; flex:1; padding-right:6px; }
+    .chat-item { padding:10px; border-radius:8px; text-align:left; display:block; width:100%; background:transparent; color:var(--text-light); border:1px solid transparent; }
+    .chat-item:hover { background: rgba(255,255,255,0.02); }
+
+    /* header on main */
+    header.hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    #statusBadge { color:var(--muted); font-size:13px; }
+
+    /* chat window */
+    #chatWindow {
+      flex:1 1 auto;
+      min-height:0; /* critical to keep input visible */
+      overflow:auto;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+
+    /* message wrappers and bubbles */
+    .msg-row { display:flex; width:100%; }
+    .msg-container { display:flex; flex-direction:column; max-width:78%; }
+    .msg-ts { font-size:11px; color:var(--muted); margin-bottom:6px; }
+    .msg-bubble {
+      padding:12px 14px;
+      border-radius:12px;
+      line-height:1.35;
+      word-wrap:break-word;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2) inset;
+    }
+    .msg-user { background: var(--bubble-user); color: white; align-self:flex-end; border-bottom-right-radius:6px; }
+    .msg-bot  { background: #0b1420; color: var(--text-light); align-self:flex-start; border:1px solid rgba(255,255,255,0.02); }
+
+    /* input area */
+    .composer { margin-top:12px; display:flex; gap:8px; align-items:center; }
+    .composer input { flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:#0b1220; color:var(--text-light); }
+    .composer .send { background:var(--accent); color:white; padding:10px 14px; border-radius:10px; }
+
+    /* small helper */
+    .muted { color:var(--muted); font-size:13px; }
+    .small { font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-wrap">
+    <aside class="sidebar" aria-label="Recent chats">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(90deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:700">TR</div>
+        <div>
+          <div style="font-weight:600">NLP Chatbot</div>
+          <div class="small">Built with Python • NLTK • scikit-learn</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="searchChats" placeholder="Search recent chats" />
+        <button id="newChat" class="btn" style="background:#4f46e5;color:#fff;border-radius:8px">New</button>
+      </div>
+
+      <div id="chatsList" class="chats-list">
+        <!-- recent chats -->
+      </div>
+
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Dark mode (forced)</div>
+    </aside>
+
+    <main class="panel" role="main">
+      <header class="hdr">
+        <div>
+          <div style="font-size:18px;font-weight:600">Conversation</div>
+          <div id="currentTitle" class="small">Select or start a chat</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div id="statusBadge" class="small">Status: Checking...</div>
+          <button id="retrainBtn" class="btn" style="background:#f59e0b;color:white;border-radius:8px;padding:8px 12px">Retrain</button>
+        </div>
+      </header>
+
+      <section id="chatWindow" aria-live="polite" role="log">
+        <!-- messages inserted here -->
+      </section>
+
+      <div class="composer">
+        <input id="messageInput" type="text" placeholder="Type a message" />
+        <button id="sendBtn" class="send">Send</button>
+      </div>
+    </main>
+  </div>
+
+<script>
+/* Full client script — single file, robust */
+(() => {
+  // Elements
+  const chatsList = document.getElementById('chatsList');
+  const searchChats = document.getElementById('searchChats');
+  const newChatBtn = document.getElementById('newChat');
+  const statusBadge = document.getElementById('statusBadge');
+  const retrainBtn = document.getElementById('retrainBtn');
+  const chatWindow = document.getElementById('chatWindow');
+  const messageInput = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const currentTitle = document.getElementById('currentTitle');
+
+  // Local storage keys & state
+  const LS_KEY = 'nlp_chat_conversations_v1';
+  let conversations = {}; // {id: {title, messages: [{who, text, timestamp}]}}
+  let activeId = null;
+
+  // utils
+  const uid = () => Math.random().toString(36).slice(2,9);
+  const timeNow = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  const save = () => localStorage.setItem(LS_KEY, JSON.stringify(conversations));
+  const load = () => { try { conversations = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e){ conversations = {}; } };
+
+  // Theme forced dark (already applied via <html class="dark"> and CSS)
+  document.documentElement.classList.add('dark');
+
+  // Render functions
+  function renderChats(filter='') {
+    chatsList.innerHTML = '';
+    const items = Object.keys(conversations).map(id => {
+      const conv = conversations[id];
+      const last = conv.messages.length ? conv.messages[conv.messages.length-1] : null;
+      return { id, title: conv.title || 'Untitled', lastText: last ? last.text : '', ts: last ? last.timestamp : '' };
+    });
+    // sort by last message time (simple most recent last)
+    items.sort((a,b) => {
+      const ta = a.ts || ''; const tb = b.ts || '';
+      return ta < tb ? 1 : ta > tb ? -1 : 0;
+    });
+    const filtered = items.filter(i => i.title.toLowerCase().includes(filter.toLowerCase()) || i.lastText.toLowerCase().includes(filter.toLowerCase()));
+    if(filtered.length === 0) {
+      chatsList.innerHTML = '<div class="small" style="color:var(--muted);padding:8px">No recent chats</div>';
+      return;
+    }
+    filtered.forEach(i => {
+      const b = document.createElement('button');
+      b.className = 'chat-item';
+      b.style.display = 'block';
+      b.innerHTML = `<div style="font-weight:600">${escapeHtml(i.title)}</div><div class="small" style="color:var(--muted)">${escapeHtml(i.lastText || '—')} <span style="float:right">${i.ts || ''}</span></div>`;
+      b.onclick = () => openChat(i.id);
+      chatsList.appendChild(b);
+    });
+  }
+
+  function renderActive() {
+    chatWindow.innerHTML = '';
+    if(!activeId) { currentTitle.textContent = 'Select or start a chat'; return; }
+    const conv = conversations[activeId] || { title:'Conversation', messages: [] };
+    currentTitle.textContent = conv.title || 'Conversation';
+    conv.messages.forEach(m => {
+      const row = document.createElement('div'); row.className = 'msg-row';
+      const cont = document.createElement('div'); cont.className = 'msg-container';
+      const ts = document.createElement('div'); ts.className = 'msg-ts'; ts.textContent = m.timestamp;
+      const bubble = document.createElement('div'); bubble.className = 'msg-bubble ' + (m.who === 'user' ? 'msg-user' : 'msg-bot');
+      bubble.textContent = m.text;
+      cont.appendChild(ts);
+      cont.appendChild(bubble);
+      // align
+      if(m.who === 'user') { row.style.justifyContent = 'flex-end'; row.appendChild(cont); }
+      else { row.style.justifyContent = 'flex-start'; row.appendChild(cont); }
+      chatWindow.appendChild(row);
+    });
+    // scroll to bottom
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+
+  function createConversation(title = 'New chat') {
+    const id = uid();
+    conversations[id] = { title, messages: [] };
+    activeId = id;
+    save();
+    renderChats();
+    renderActive();
+    return id;
+  }
+
+  function openChat(id) {
+    if(!conversations[id]) return;
+    activeId = id;
+    renderActive();
+  }
+
+  function appendMessage(who, text) {
+    if(!activeId) createConversation();
+    const ts = timeNow();
+    conversations[activeId].messages.push({ who, text, timestamp: ts });
+    // if title default, set short title from first user message
+    if(!conversations[activeId].title || conversations[activeId].title === 'New chat') {
+      const maybe = (text.length > 40 ? text.slice(0,40) + '...' : text);
+      if(who === 'user') conversations[activeId].title = maybe;
+    }
+    save();
+    renderChats();
+    renderActive();
+  }
+
+  // Escape so injected text cannot break markup
+  function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // API communication
+  async function healthCheck() {
+    try {
+      const r = await fetch('/api/health', { cache: 'no-store' });
+      if(!r.ok) throw new Error('status ' + r.status);
+      const j = await r.json();
+      statusBadge.textContent = 'Status: OK (' + (j.intents_count || 0) + ' intents)';
+      statusBadge.className = 'small';
+    } catch(e) {
+      console.error('health error', e);
+      statusBadge.textContent = 'Status: Offline';
+      statusBadge.className = 'small';
+    }
+  }
+
+  async function sendToAPI(text) {
+    appendMessage('user', text);
+    // show typing placeholder
+    appendMessage('bot', '...');
+    try {
+      const res = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ message: text }) });
+      const j = await res.json();
+      // remove last '...'
+      const msgs = conversations[activeId].messages;
+      if(msgs.length && msgs[msgs.length - 1].text === '...') msgs.pop();
+      if(j && j.reply) appendMessage('bot', j.reply);
+      else appendMessage('bot', 'No reply');
+    } catch(e) {
+      console.error('chat call failed', e);
+      const msgs = conversations[activeId].messages;
+      if(msgs.length && msgs[msgs.length - 1].text === '...') msgs.pop();
+      appendMessage('bot', 'Network error');
+    }
+  }
+
+  async function retrainModel() {
+    retrainBtn.disabled = true;
+    retrainBtn.textContent = 'Training...';
+    try {
+      const r = await fetch('/api/train', { method:'POST' });
+      const j = await r.json();
+      alert(j.message || j.error || 'Retrain finished');
+      await healthCheck();
+    } catch(e) {
+      alert('Retrain failed: ' + e.message);
+    } finally {
+      retrainBtn.disabled = false;
+      retrainBtn.textContent = 'Retrain';
+    }
+  }
+
+  // Wire UI
+  sendBtn.addEventListener('click', () => {
+    const t = messageInput.value.trim();
+    if(!t) return;
+    messageInput.value = '';
+    sendToAPI(t);
+  });
+  messageInput.addEventListener('keydown', (e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); }});
+  newChatBtn.addEventListener('click', () => createConversation('New chat'));
+  retrainBtn.addEventListener('click', retrainModel);
+  searchChats.addEventListener('input', (e) => renderChats(e.target.value));
+
+  // Init
+  load();
+  renderChats();
+  const ids = Object.keys(conversations);
+  if(ids.length) openChat(ids[ids.length - 1]);
+  else createConversation('New chat');
+
+  // Start health checks
+  healthCheck();
+  setInterval(healthCheck, 8000);
+
+})();
+</script>
+</body>
+</html>
